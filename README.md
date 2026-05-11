@@ -20,3 +20,10 @@ More compute might sound like cheating, but the previous tries would not scale w
 I then tried batch normalization, which got me to 90.6% accuracy, albeit with a longer training run (5m13s).
 With batch normalization + dropout in the classification layer I got to 92.4% accuracy, but my training time exploded to 15m13s (Note that I am currently running this all on a fairly old ultra-low voltage laptop CPU. I can't wait to be back home and run all this on a more recent desktop
 with a proper GPU, also to compare CUDA vs CPU).
+
+I really wanted to get at least near 95% accuracy (which is fairly hard, SOTA on FashionMNIST is around 96.9%), so I added several more optimizations:
+- A learning rate schedule using cosine annealing (essentially, use a cosine function to gradually lower the learning rate later during the run, the idea being that smaller updates are necessary by then)
+- Some hyperparameter tuning for AdamW (lower weight decay)
+- Data augmentation: Add random cropping and horizontal flips on the training dataset to further improve generalisation of the network
+
+With all of this, I at least got to 93.1% accuracy with a training time of 17m 26s (includes evaluation after each epoch).
