@@ -1,5 +1,7 @@
 # Pytorch exercises
 
+*AI assistance status*: Used LLMs to answer some questions on the tutorial or parameters, find some bugs, as well as for some optimizations later. Code is all written by hand.
+
 My run through the quickstart tutorial, and a few quick attempts to improve over the dumb baseline of a basic MLP with SGD
 I tried
 
@@ -16,3 +18,5 @@ ConvNet: Initially I was dismayed, despite changing the architecture significant
 However, this is part of ML life, so I applied a bunch of tweaks, throwing a bit more compute at the problem (lowering learning rate since AdamW has momentum, increasing the number of epochs, increasing the capacity of the network) I managed to max out at 89.8% accuracy, just below 90%.
 More compute might sound like cheating, but the previous tries would not scale with more compute via epochs (maybe slightly by making the network larger).
 I then tried batch normalization, which got me to 90.6% accuracy, albeit with a longer training run (5m13s).
+With batch normalization + dropout in the classification layer I got to 92.4% accuracy, but my training time exploded to 15m13s (Note that I am currently running this all on a fairly old ultra-low voltage laptop CPU. I can't wait to be back home and run all this on a more recent desktop
+with a proper GPU, also to compare CUDA vs CPU).
